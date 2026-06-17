@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eden Vivenze — Atelier de Arte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ────────────────────────────────────── */
+    :root {
+      --olive:   #5C6645;
+      --olive-d: #3E4530;
+      --gold:    #B89A5A;
+      --gold-l:  #D4B87A;
+      --bege:    #F2EDE4;
+      --bege-d:  #E4DDD0;
+      --white:   #FAFAF8;
+      --ink:     #2A2A24;
+      --ink-l:   #5A5A50;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', system-ui, sans-serif;
+
+      --ease: cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── RESET ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: var(--sans); border: none; background: none; }
+
+    /* ── UTILITIES ─────────────────────────────────── */
+    .serif      { font-family: var(--serif); }
+    .gold-line  {
+      display: inline-block;
+      width: 48px; height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .eyebrow .gold-line { margin-right: 10px; }
+
+    /* ── NAV ───────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 70px;
+      transition: background .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    #nav.scrolled {
+      background: rgba(250,250,248,.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.08);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: .04em;
+      transition: color .3s;
+      line-height: 1;
+    }
+    .nav-logo span { color: var(--gold-l); }
+    #nav.scrolled .nav-logo { color: var(--ink); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold-l);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s var(--ease);
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:hover { color: var(--gold-l); }
+    #nav.scrolled .nav-links a { color: var(--ink-l); }
+
+    .btn-nav {
+      padding: .55rem 1.4rem;
+      border: 1px solid rgba(255,255,255,.5);
+      color: var(--white);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .btn-nav:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+    #nav.scrolled .btn-nav { border-color: var(--gold); color: var(--gold); }
+    #nav.scrolled .btn-nav:hover { background: var(--gold); color: var(--white); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: background .3s; }
+    #nav.scrolled .hamburger span { background: var(--ink); }
+
+    /* ── HERO ──────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(62,69,48,.78) 0%, rgba(44,44,36,.55) 60%, rgba(184,154,90,.18) 100%),
+        url('https://images.unsplash.com/photo-1579762593175-20226054cad0?w=1800&q=80') center/cover no-repeat;
+    }
+    /* decorative botanical SVG overlay */
+    .hero-leaf {
+      position: absolute;
+      right: 0; bottom: -20px;
+      width: 420px;
+      opacity: .13;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 10vw;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 48px; height: 1px;
+      background: var(--gold-l);
+      margin-right: 14px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-l); }
+    .hero-sub {
+      font-size: .95rem;
+      color: rgba(255,255,255,.78);
+      line-height: 1.85;
+      max-width: 520px;
+      margin-bottom: 2.6rem;
+      font-weight: 300;
+      letter-spacing: .02em;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: .8rem 2rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background .25s, transform .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); }
+    .btn-outline {
+      padding: .8rem 2rem;
+      border: 1px solid rgba(255,255,255,.55);
+      color: var(--white);
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: border-color .25s, background .25s, transform .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold-l); background: rgba(255,255,255,.07); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: rgba(255,255,255,.5);
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      animation: float 2.4s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent);
+    }
+    @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* ── SECTION BASE ──────────────────────────────── */
+    section { padding: 7rem 10vw; }
+    section.narrow { padding: 6rem 16vw; }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-top: .8rem;
+    }
+
+    /* ── SOBRE ─────────────────────────────────────── */
+    #sobre {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+    .sobre-img-wrap {
+      position: relative;
+    }
+    .sobre-img-wrap img {
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    /* decorative gold frame offset */
+    .sobre-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -18px; left: -18px;
+      right: 18px; bottom: 18px;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      opacity: .4;
+      pointer-events: none;
+    }
+    .sobre-text { }
+    .sobre-body {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--ink-l);
+      margin: 1.6rem 0 2.4rem;
+    }
+    .sobre-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem 2rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: .85rem;
+      letter-spacing: .04em;
+    }
+    .check-item::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: .7rem;
+      flex-shrink: 0;
+    }
+
+    /* ── MISSÃO ────────────────────────────────────── */
+    #missao {
+      background: var(--olive-d);
+      text-align: center;
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #missao .eyebrow { justify-content: center; }
+    #missao .eyebrow .gold-line { margin-right: 10px; }
+    .missao-quote {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bege);
+      max-width: 760px;
+      margin: 1.8rem auto 0;
+      line-height: 1.6;
+    }
+    .missao-quote strong { color: var(--gold-l); font-style: normal; font-weight: 500; }
+    /* leaf bg */
+    #missao::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(184,154,90,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── SERVIÇOS ──────────────────────────────────── */
+    #servicos { background: var(--bege); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2.4rem 2rem;
+      border-radius: 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.08);
+    }
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      line-height: 1;
+    }
+    .service-name {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: .7rem;
+    }
+    .service-desc {
+      font-size: .84rem;
+      color: var(--ink-l);
+      line-height: 1.8;
+    }
+
+    /* ── PORTFÓLIO ─────────────────────────────────── */
+    #portfolio { background: var(--white); }
+    .portfolio-cats {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 2.5rem;
+    }
+    .cat-btn {
+      font-family: var(--sans);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .45rem 1.1rem;
+      border: 1px solid var(--bege-d);
+      border-radius: 2px;
+      color: var(--ink-l);
+      transition: background .25s, border-color .25s, color .25s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--white);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .porto-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .porto-item:nth-child(1) { grid-column: 1 / 3; }
+    .porto-item img {
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: transform .6s var(--ease);
+      width: 100%;
+      height: 100%;
+    }
+    .porto-item:nth-child(1) img { aspect-ratio: 16/9; }
+    .porto-item:hover img { transform: scale(1.06); }
+    .porto-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(62,69,48,.82) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .35s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.6rem;
+    }
+    .porto-item:hover .porto-overlay { opacity: 1; }
+    .porto-label {
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    /* ── LEGADO ────────────────────────────────────── */
+    #legado {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 8rem 10vw;
+    }
+    .legado-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(242,237,228,.98) 45%, rgba(242,237,228,.6) 80%, transparent),
+        url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=80') right center/cover no-repeat;
+    }
+    .legado-content {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+    }
+    .legado-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--ink);
+      margin: 1rem 0 1.4rem;
+      line-height: 1.15;
+    }
+    .legado-body {
+      font-size: .95rem;
+      color: var(--ink-l);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    /* ── DEPOIMENTOS ───────────────────────────────── */
+    #depoimentos { background: var(--olive); text-align: center; padding-top: 7rem; padding-bottom: 7rem; }
+    #depoimentos .eyebrow { justify-content: center; color: var(--gold-l); }
+    #depoimentos .section-title { color: var(--white); }
+    .carousel-wrap { position: relative; overflow: hidden; margin-top: 3rem; }
+    .carousel-track {
+      display: flex;
+      transition: transform .55s var(--ease);
+    }
+    .depo-card {
+      min-width: 100%;
+      padding: 0 8vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .depo-stars { color: var(--gold-l); font-size: 1.1rem; letter-spacing: .1em; margin-bottom: 1.4rem; }
+    .depo-text {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,.9);
+      line-height: 1.65;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+    .depo-author {
+      font-size: .78rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+    }
+    .depo-role { font-size: .72rem; color: rgba(255,255,255,.4); margin-top: .3rem; letter-spacing: .06em; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: .6rem;
+      margin-top: 2.5rem;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.25);
+      cursor: pointer;
+      transition: background .25s, transform .25s;
+    }
+    .dot.active { background: var(--gold-l); transform: scale(1.4); }
+
+    /* ── CTA FINAL ─────────────────────────────────── */
+    #cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 480px;
+      overflow: hidden;
+      padding: 8rem 10vw;
+    }
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(30,32,24,.72), rgba(30,32,24,.72)),
+        url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1800&q=80') center/cover no-repeat;
+    }
+    .cta-content { position: relative; z-index: 2; }
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+    .cta-title em { font-style: italic; color: var(--gold-l); }
+    .btn-cta {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: .82rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background .25s, transform .2s;
+    }
+    .btn-cta:hover { background: var(--gold-l); transform: translateY(-2px); }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.55);
+      padding: 5rem 10vw 2.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+      gap: 3rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: .04em;
+      margin-bottom: .4rem;
+    }
+    .footer-brand-name span { color: var(--gold-l); }
+    .footer-slogan {
+      font-size: .78rem;
+      color: var(--gold);
+      letter-spacing: .1em;
+      margin-bottom: 1.2rem;
+    }
+    .footer-about {
+      font-size: .82rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,.4);
+    }
+    .footer-heading {
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.3rem;
+    }
+    .footer-links li + li { margin-top: .7rem; }
+    .footer-links a {
+      font-size: .84rem;
+      color: rgba(255,255,255,.45);
+      transition: color .25s;
+    }
+    .footer-links a:hover { color: var(--gold-l); }
+    .footer-contact li {
+      font-size: .84rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: .7rem;
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+    }
+    .contact-icon { font-size: 1rem; flex-shrink: 0; }
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      transition: border-color .25s, color .25s, background .25s;
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-l);
+      background: rgba(184,154,90,.1);
+    }
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy { font-size: .74rem; color: rgba(255,255,255,.25); letter-spacing: .04em; }
+
+    /* ── DECORATIVE LEAF SVG ───────────────────────── */
+    .leaf-deco {
+      position: absolute;
+      pointer-events: none;
+      opacity: .09;
+    }
+
+    /* ── SCROLL REVEAL ─────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .12s; }
+    .reveal-delay-2 { transition-delay: .24s; }
+    .reveal-delay-3 { transition-delay: .36s; }
+
+    /* ── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 960px) {
+      #sobre { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-img-wrap img { aspect-ratio: 3/2; }
+      .sobre-img-wrap::before { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .porto-item:nth-child(1) { grid-column: 1 / -1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      section { padding: 5rem 6vw; }
+      section.narrow { padding: 5rem 6vw; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .porto-item:nth-child(1) { grid-column: 1; }
+      .legado-bg { background: linear-gradient(rgba(242,237,228,.97), rgba(242,237,228,.97)), url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=80') center/cover no-repeat; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .sobre-checks { grid-template-columns: 1fr; }
+    }
+
+    /* mobile nav drawer */
+    #nav-drawer {
+      position: fixed;
+      top: 70px; right: 0;
+      width: 260px;
+      background: var(--white);
+      box-shadow: -4px 0 24px rgba(0,0,0,.12);
+      z-index: 998;
+      transform: translateX(100%);
+      transition: transform .35s var(--ease);
+      padding: 2rem 1.8rem;
+    }
+    #nav-drawer.open { transform: translateX(0); }
+    #nav-drawer a {
+      display: block;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-l);
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--bege-d);
+      transition: color .2s;
+    }
+    #nav-drawer a:hover { color: var(--gold); }
+    #nav-drawer .btn-primary { margin-top: 1.2rem; display: block; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Eden <span>Vivenze</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#sobre">Nossa História</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#legado">Projetos</a></li>
+    <li><a href="#footer">Contato</a></li>
+    <li><a href="#cta" class="btn-nav">Solicitar Orçamento</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="nav-drawer">
+  <a href="#sobre">Sobre Nós</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#portfolio">Portfólio</a>
+  <a href="#legado">Projetos Especiais</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#footer">Contato</a>
+  <a href="#cta" class="btn-primary">Solicitar Orçamento</a>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- botanical decorative SVG -->
+  <svg class="hero-leaf" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M200 480 C200 480 380 360 360 200 C340 40 200 20 200 20 C200 20 60 40 40 200 C20 360 200 480 200 480Z" stroke="#D4B87A" stroke-width="1.5" fill="none"/>
+    <path d="M200 480 C200 480 200 20 200 20" stroke="#D4B87A" stroke-width="1"/>
+    <path d="M200 380 C200 380 310 310 300 240" stroke="#D4B87A" stroke-width=".8"/>
+    <path d="M200 310 C200 310 100 250 110 190" stroke="#D4B87A" stroke-width=".8"/>
+    <path d="M200 250 C200 250 290 195 285 145" stroke="#D4B87A" stroke-width=".8"/>
+    <path d="M200 180 C200 180 125 150 130 110" stroke="#D4B87A" stroke-width=".8"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Atelier Eden Vivenze</p>
+    <h1 class="hero-title">
+      Transformando Histórias<br>
+      em <em>Arte para Gerações</em>
+    </h1>
+    <p class="hero-sub">
+      Preservamos memórias, culturas e identidades através de criações artísticas exclusivas que atravessam o tempo.
+    </p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">Conheça Nosso Trabalho</a>
+      <a href="#cta" class="btn-outline">Solicitar Projeto</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Rolar</div>
+</section>
+
+<!-- ── SOBRE ──────────────────────────────────────────── -->
+<section id="sobre">
+  <div class="sobre-img-wrap reveal">
+    <img
+      src="https://images.unsplash.com/photo-1536924430914-91f9e2041b83?w=900&q=80"
+      alt="Artista trabalhando em obra"
+      loading="lazy"
+    />
+  </div>
+  <div class="sobre-text">
+    <p class="eyebrow reveal"><span class="gold-line"></span>Sobre a Eden Vivenze</p>
+    <h2 class="section-title reveal reveal-delay-1">Arte, Legado<br>e Identidade</h2>
+    <p class="sobre-body reveal reveal-delay-2">
+      A Eden Vivenze nasceu para transformar emoções, histórias e tradições em obras únicas. Cada criação é desenvolvida com propósito, carregando a essência de quem a inspira e tornando-se um legado para futuras gerações.
+    </p>
+    <ul class="sobre-checks reveal reveal-delay-3">
+      <li class="check-item">Atendimento personalizado</li>
+      <li class="check-item">Obras exclusivas</li>
+      <li class="check-item">Preservação cultural</li>
+      <li class="check-item">Produção artesanal</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── MISSÃO ─────────────────────────────────────────── -->
+<section id="missao">
+  <p class="eyebrow reveal"><span class="gold-line"></span>Nossa Missão</p>
+  <blockquote class="missao-quote reveal reveal-delay-1">
+    "Preservar e transmitir a arte por gerações, criando peças únicas que <strong>valorizam a cultura, a identidade e a história</strong> de cada cliente, sempre com qualidade, responsabilidade e dedicação."
+  </blockquote>
+</section>
+
+<!-- ── SERVIÇOS ───────────────────────────────────────── -->
+<section id="servicos">
+  <div class="section-header">
+    <p class="eyebrow reveal"><span class="gold-line"></span>O Que Fazemos</p>
+    <h2 class="section-title reveal reveal-delay-1">Nossos Serviços</h2>
+  </div>
+  <div class="services-grid">
+    <article class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3 class="service-name">Quadros Personalizados</h3>
+      <p class="service-desc">Pinturas únicas criadas a partir da sua história, valorizando cada detalhe com técnica e afeto.</p>
+    </article>
+    <article class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🖼</div>
+      <h3 class="service-name">Obras Exclusivas</h3>
+      <p class="service-desc">Produções artísticas inéditas, desenvolvidas com materiais selecionados e acabamento premium.</p>
+    </article>
+    <article class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🏛</div>
+      <h3 class="service-name">Arte Cultural</h3>
+      <p class="service-desc">Celebramos raízes e tradições por meio de obras que preservam identidades e culturas.</p>
+    </article>
+    <article class="service-card reveal">
+      <div class="service-icon">🎁</div>
+      <h3 class="service-name">Presentes Memoráveis</h3>
+      <p class="service-desc">Criações artísticas como presentes — eternizando momentos especiais com elegância e significado.</p>
+    </article>
+    <article class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🏢</div>
+      <h3 class="service-name">Projetos Corporativos</h3>
+      <p class="service-desc">Arte sob medida para empresas que desejam expressar seus valores com sofisticação e autenticidade.</p>
+    </article>
+    <article class="service-card reveal reveal-delay-2">
+      <div class="service-icon">👨‍👩‍👧‍👦</div>
+      <h3 class="service-name">Coleções para Famílias</h3>
+      <p class="service-desc">Séries de obras que contam a história de uma família, criando um patrimônio artístico para gerações.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ── PORTFÓLIO ──────────────────────────────────────── -->
+<section id="portfolio">
+  <div class="section-header">
+    <p class="eyebrow reveal"><span class="gold-line"></span>Portfólio</p>
+    <h2 class="section-title reveal reveal-delay-1">Nossas Criações</h2>
+  </div>
+  <div class="portfolio-cats reveal">
+    <button class="cat-btn active">Todos</button>
+    <button class="cat-btn">Arte Personalizada</button>
+    <button class="cat-btn">Projetos Corporativos</button>
+    <button class="cat-btn">Coleções Familiares</button>
+    <button class="cat-btn">Obras Comemorativas</button>
+    <button class="cat-btn">Arte Decorativa</button>
+  </div>
+  <div class="portfolio-grid">
+    <div class="porto-item reveal">
+      <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=1200&q=80" alt="Arte personalizada" loading="lazy"/>
+      <div class="porto-overlay"><span class="porto-label">Arte Personalizada</span></div>
+    </div>
+    <div class="porto-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=800&q=80" alt="Obra comemorativa" loading="lazy"/>
+      <div class="porto-overlay"><span class="porto-label">Obra Comemorativa</span></div>
+    </div>
+    <div class="porto-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1554188248-986adbb73be4?w=800&q=80" alt="Arte decorativa" loading="lazy"/>
+      <div class="porto-overlay"><span class="porto-label">Arte Decorativa</span></div>
+    </div>
+    <div class="porto-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80" alt="Coleção familiar" loading="lazy"/>
+      <div class="porto-overlay"><span class="porto-label">Coleção Familiar</span></div>
+    </div>
+    <div class="porto-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800&q=80" alt="Projeto corporativo" loading="lazy"/>
+      <div class="porto-overlay"><span class="porto-label">Projeto Corporativo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEGADO ──────────────────────────────────────────── -->
+<section id="legado">
+  <div class="legado-bg"></div>
+  <div class="legado-content">
+    <p class="eyebrow reveal"><span class="gold-line"></span>Legado</p>
+    <h2 class="legado-title reveal reveal-delay-1">Um Legado Que<br>Permanece</h2>
+    <p class="legado-body reveal reveal-delay-2">
+      Acreditamos que a arte é uma herança emocional capaz de conectar passado, presente e futuro. Cada obra que criamos carrega consigo histórias, valores e a essência de quem a inspira.
+    </p>
+    <a href="#cta" class="btn-primary reveal reveal-delay-3">Iniciar Meu Projeto</a>
+  </div>
+</section>
+
+<!-- ── DEPOIMENTOS ───────────────────────────────────────── -->
+<section id="depoimentos">
+  <p class="eyebrow"><span class="gold-line"></span>Depoimentos</p>
+  <h2 class="section-title" style="color:var(--white); margin-top:.8rem;">O Que Nossos Clientes Dizem</h2>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="track">
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"A Eden Vivenze transformou a foto do meu avô em uma obra de arte que toda a família chora ao ver. É impossível descrever a emoção de ter aquele legado eternizado com tanta delicadeza."</p>
+        <p class="depo-author">Maria Fernanda Costa</p>
+        <p class="depo-role">Cliente — Coleção Familiar</p>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Encomendei uma obra para o nosso escritório e o resultado superou todas as expectativas. A peça comunica exatamente os valores da nossa empresa — história, tradição e excelência."</p>
+        <p class="depo-author">Ricardo Almeida</p>
+        <p class="depo-role">Diretor — Projeto Corporativo</p>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"O presente que dei para minha mãe no aniversário de 60 anos foi um quadro feito pela Eden Vivenze com nossa árvore genealógica. Ela nunca mais tirou da parede da sala."</p>
+        <p class="depo-author">Juliana Martins</p>
+        <p class="depo-role">Cliente — Presente Memorável</p>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-dots" id="dots">
+    <div class="dot active" data-i="0"></div>
+    <div class="dot" data-i="1"></div>
+    <div class="dot" data-i="2"></div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ─────────────────────────────────────── -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <p class="eyebrow reveal" style="justify-content:center; color:var(--gold-l);"><span class="gold-line" style="background:var(--gold-l);"></span>Comece Agora</p>
+    <h2 class="cta-title reveal reveal-delay-1">
+      Sua História Merece<br>Ser <em>Eternizada</em>
+    </h2>
+    <a href="https://wa.me/5500000000000" class="btn-cta reveal reveal-delay-2">Fale com a Eden Vivenze</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">Eden <span>Vivenze</span></p>
+      <p class="footer-slogan">Transformando sua imaginação em arte.</p>
+      <p class="footer-about">Atelier de arte exclusivo dedicado a preservar memórias, culturas e identidades através de criações artísticas atemporais.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" aria-label="Instagram">&#x1D4D8;</a>
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="Pinterest">P</a>
+        <a href="https://wa.me/5500000000000" class="social-btn" aria-label="WhatsApp">W</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Navegação</p>
+      <ul class="footer-links">
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#sobre">Nossa História</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#legado">Projetos Especiais</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Serviços</p>
+      <ul class="footer-links">
+        <li><a href="#servicos">Quadros Personalizados</a></li>
+        <li><a href="#servicos">Obras Exclusivas</a></li>
+        <li><a href="#servicos">Arte Cultural</a></li>
+        <li><a href="#servicos">Projetos Corporativos</a></li>
+        <li><a href="#servicos">Coleções Familiares</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contato</p>
+      <ul class="footer-contact">
+        <li><span class="contact-icon">📍</span>São Paulo, SP — Brasil</li>
+        <li><span class="contact-icon">📱</span><a href="https://wa.me/5500000000000" style="color:inherit;">WhatsApp: (00) 00000-0000</a></li>
+        <li><span class="contact-icon">✉</span><a href="mailto:contato@edenvivenze.com.br" style="color:inherit;">contato@edenvivenze.com.br</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Eden Vivenze — Todos os direitos reservados.</p>
+    <p class="footer-copy" style="font-style:italic;">"Transformando sua imaginação em arte."</p>
+  </div>
+</footer>
+
+<!-- ── JS ─────────────────────────────────────────────── -->
+<script>
+  /* NAV scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Hamburger */
+  const hbg = document.getElementById('hamburger');
+  const drawer = document.getElementById('nav-drawer');
+  hbg.addEventListener('click', () => drawer.classList.toggle('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Carousel */
+  const track = document.getElementById('track');
+  const dots = document.querySelectorAll('.dot');
+  let current = 0;
+  const total = track.children.length;
+
+  function goTo(i) {
+    current = i;
+    track.style.transform = `translateX(-${100 * i}%)`;
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+
+  // auto-advance
+  setInterval(() => goTo((current + 1) % total), 5000);
+
+  /* Portfolio filter buttons (visual only) */
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
